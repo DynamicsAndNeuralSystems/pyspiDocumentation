@@ -31,7 +31,8 @@ An SPI is kept only if it carries every keyword.
 `output_name` is the file name without its `.yaml` suffix; if it is left out, a random name is used.
 The function prints a summary of how many SPIs matched and where the file was written.
 
-_Note_ that here we do not specify a source config. By **default**, the `filter_spis` function filters the bundled **`full`** config (containing the full set of SPIs).
+_Note_ that here we do not specify a source config.
+By **default**, the `filter_spis` function filters the bundled **`full`** config (containing the full set of SPIs).
 To filter another bundled set, or your own YAML file, pass its name or path with the optional keyword `configfile`.
 
 <details>
@@ -45,11 +46,13 @@ filter_spis(keywords=keywords, output_name="fast_linear_signed", configfile="fas
 filter_spis(keywords=keywords, output_name="my_linear_signed", configfile="./myconfig.yaml")
 ```
 
-A custom config must follow the structure of a _pyspi_ YAML file, otherwise the filter function will not work as expected. See [manually specifying a reduced set](creating-a-reduced-spi-set.md#manually-specifying-a-reduced-set) for the structure _pyspi_ expects.
+A custom config must follow the structure of a _pyspi_ YAML file, otherwise the filter function will not work as expected.
+See [manually specifying a reduced set](creating-a-reduced-spi-set.md#manually-specifying-a-reduced-set) for the structure _pyspi_ expects.
 
 </details>
 
-We should obtain a reduced set of SPIs with the keywords "linear" and "signed". Let's now compute this reduced set on some data:
+We should obtain a reduced set of SPIs with the keywords "linear" and "signed".
+Let's now compute this reduced set on some data:
 
 ```python
 from pyspi import Calculator

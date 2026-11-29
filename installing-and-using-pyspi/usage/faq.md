@@ -29,7 +29,8 @@ calc = Calculator(dataset=data, config="sonnet")  # or config="fast"
 
 There are two pre-processing steps that can be applied to your raw multivariate time series (MTS) dataset before computing SPIs:&#x20;
 
-(1) **Detrend:** Remove the least-squares line from each time series in the dataset individually along the time dimension, using the [SciPy detrend function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.detrend.html) with default settings. If enabled, detrending is always applied to the dataset **before z-scoring.**&#x20;
+(1) **Detrend:** Remove the least-squares line from each time series in the dataset individually along the time dimension, using the [SciPy detrend function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.detrend.html) with default settings.
+If enabled, detrending is always applied to the dataset **before z-scoring.**&#x20;
 
 (2) **Z-score:** Z-score each time series in the dataset individually along the time dimension, using the [SciPy zscore function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.zscore.html) with `ddof=1`.&#x20;
 
@@ -49,7 +50,8 @@ calc = Calculator(dataset=data, zscore=False, detrend=True)
 calc = Calculator(dataset=data, zscore=False, detrend=False)
 ```
 
-After successfully instantiating a Calculator object, a summary of the pre-processing steps will be displayed for verification before computing SPIs. Here is an example of the output with the `fast` set and the default settings (no detrending, z-scoring):
+After successfully instantiating a Calculator object, a summary of the pre-processing steps will be displayed for verification before computing SPIs.
+Here is an example of the output with the `fast` set and the default settings (no detrending, z-scoring):
 
 ```
 138 SPI(s) were successfully initialised.
@@ -80,7 +82,8 @@ Code is not the only way to contribute to _pyspi_. Reviewing pull requests, answ
 
 > ### _**Do I need to normalise my dataset before applying pyspi?**_
 
-When passing your dataset into the Calculator object, _pyspi_ will automatically _**z-**_**score** each process along the _time_ axis by default (see [API reference](../../information-about-pyspi/api-reference/pyspi.data.data.md) for Data object). This means that you can supply raw values to the Calculator object without having to normalise the dataset as a pre-processing step.
+When passing your dataset into the Calculator object, _pyspi_ will automatically _**z-**_**score** each process along the _time_ axis by default (see [API reference](../../information-about-pyspi/api-reference/pyspi.data.data.md) for Data object).
+This means that you can supply raw values to the Calculator object without having to normalise the dataset as a pre-processing step.
 
 If you do not wish for _pyspi_ to _z-_&#x73;core your data, or you would like more control over how your data is pre-processed, you can pass `zscore=False` to the `Calculator` when instantiating.&#x20;
 
@@ -137,7 +140,9 @@ In all cases, ensure that you have the required version of Python installed, as 
 
 > ### _**Are there examples showcasing a complete pipeline using pyspi?**_
 
-Yes. The [tutorial notebook](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/demos/pyspi_tutorial.ipynb) in the _pyspi_ repository walks through the pyspi 3 API, and further examples are available in the [Usage Examples](walkthrough-tutorials/) section. If you want to share a notebook with additional pipelines or specific use cases, please feel free to contact us.&#x20;
+Yes.
+The [tutorial notebook](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/demos/pyspi_tutorial.ipynb) in the _pyspi_ repository walks through the pyspi 3 API, and further examples are available in the [Usage Examples](walkthrough-tutorials/) section.
+If you want to share a notebook with additional pipelines or specific use cases, please feel free to contact us.&#x20;
 
 ***
 

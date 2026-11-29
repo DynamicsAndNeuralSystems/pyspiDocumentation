@@ -253,4 +253,5 @@ Sets such as '[fabfour](../../../information-about-pyspi/spis/spi-subsets.md)', 
 However, there might be scenarios where these predefined sets don't align with your specific needs or objectives.
 In such cases, creating a custom set of SPIs may be highly advantageous.&#x20;
 
-If you would like to construct your own reduced set of SPIs, follow the guide in the [Advanced Usage section](../advanced-usage/creating-a-reduced-spi-set.md) to get started. We also recommend checking the [table of SPIs](../../../information-about-pyspi/spis/table-of-spis.md) and the [detailed SPI descriptions](../../../information-about-pyspi/spis/spi-descriptions/) to help guide your selection of SPIs when creating your own custom subsets.&#x20;
+If you would like to construct your own reduced set of SPIs, follow the guide in the [Advanced Usage section](../advanced-usage/creating-a-reduced-spi-set.md) to get started.
+We also recommend checking the [table of SPIs](../../../information-about-pyspi/spis/table-of-spis.md) and the [detailed SPI descriptions](../../../information-about-pyspi/spis/spi-descriptions/) to help guide your selection of SPIs when creating your own custom subsets.&#x20;
