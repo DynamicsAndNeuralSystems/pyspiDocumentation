@@ -29,6 +29,13 @@ layout:
 
 # Welcome to pyspi
 
+{% hint style="warning" %}
+**pyspi 3.0.0 is out, and these pages are being updated for it.**
+Much of this documentation still describes pyspi 2.x, whose API, SPI names and installation differ from 3.0.
+Until the update is complete, the [README](https://github.com/DynamicsAndNeuralSystems/pyspi#readme), the [CHANGELOG](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/CHANGELOG.md) (with its [migration table](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/CHANGELOG.md#migrating-from-2x)) and the [3.0.0 release notes](https://github.com/DynamicsAndNeuralSystems/pyspi/releases/tag/v3.0.0) are the current reference.
+{% endhint %}
+
+
 _pyspi (\`pie-spy\`)_ is a comprehensive python library for computing hundreds of statistics of pairwise interactions (SPIs) directly from multivariate time series (MTS) data.
 
 ## _pyspi_ features
