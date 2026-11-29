@@ -33,10 +33,13 @@ _pyspi (\`pie-spy\`)_ is a comprehensive python library for computing hundreds o
 
 ## _pyspi_ features
 
-* Easy access to over **250 statistics** for quantifying the relationship between a pair of time series.
-* **Open source**, easy-to-use framework.
+* Easy access to **231 statistics** (in the default `full` set) for quantifying the relationship between a pair of time series.
+* **Open source**, easy-to-use framework, written in pure Python with no Java or other external software to install.
 * **Comprehensive** across statistics for pairwise interactions, including information theoretic, causal inference, distance similarity, and spectral measures.
-* Compute **hundreds** of SPIs on your multivariate time-series data in just a few **lines of code**.
+* Compute **hundreds** of SPIs on your multivariate time-series data in just a few **lines of code**, or from the command line.
+* **Bundled SPI sets** for every budget, from 4 SPIs for a quick check to cost-pruned sets for large batches.
+* **Quality codes** for every value, saying whether a NaN means an error or a statistic that is not appropriate for the data.
+* **Parallel computation and checkpoints**, so long runs use several cores and resume where they stopped.
 
 ## Getting Started
 
