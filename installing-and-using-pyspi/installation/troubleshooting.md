@@ -79,21 +79,66 @@ If you hit a Windows-specific problem, running _pyspi_ under the [Windows Subsys
 {% endhint %}
 
 {% hint style="success" %}
-Every value in `calc.table` is a real, finite number or NaN.
-A NaN means either that the statistic is undefined for that input or that the computation failed.
-`calc.quality` gives one code per cell (from `pyspi.Quality`) saying which, and `calc.errors` gives the error message for every SPI that failed.
-For example, the Kraskov (KSG) estimators refuse series with repeated values, so quantised data return NaN for those SPIs.
+Every value in `calc.table` is a real, finite number or NaN, and `calc.quality` gives each cell a code from `pyspi.Quality` that says which.
+`Quality.GOOD` (0) is a finite value; every other code says why the value is NaN: `ERROR` (1), `NAN` (2, undefined or not appropriate, and every diagonal cell), `INF` (3), `NEG_INF` (4) or `COMPLEX` (5).
+
+A NaN from an SPI has one of two causes:
+
+* **Not appropriate**: the SPI ran as intended, but the data cannot support its estimate (too few observations, tied values, and so on).
+  The reason is in `calc.not_appropriate` (or `calc.pair_not_appropriate` for single pairs), and the SPI is not counted as failed.
+* **Error**: something went wrong.
+  The message is in `calc.errors` (or `calc.pair_errors` for single pairs).
+
+`calc.summary()` counts both (`n_failed` and `n_not_appropriate`) and lists their identifiers.
+For example, the Kozachenko–Leonenko entropy is undefined for tied values, so on quantised data such as the bundled `forex` dataset the five SPIs built on it (`je_kozachenko`, `ce_kozachenko`, `cce_kozachenko_n-5`, `xme_kozachenko_k1` and `si_kozachenko_k-1`) are not appropriate.
+The Kraskov (KSG) SPIs still run on tied data, because they break ties with a tiny, fixed-seed jitter.
 {% endhint %}
 
 ***
 
 {% hint style="danger" %}
-### "Dataset contains non-finite values" for a series without NaN or Inf
+### "Constant process(es) ...: each has no variation"
 {% endhint %}
 
 {% hint style="success" %}
-By default the `Calculator` z-scores each process, and a constant process cannot be z-scored, so it is reported as non-finite.
-Remove constant processes before computing, or pass `zscore=False` to keep the data unstandardised; statistics that are undefined for a constant series are then NaN for its pairs.
+No pairwise statistic is defined for a process that never changes, so `Data` (and therefore `Calculator`) raises a `ValueError` naming each constant process, whether or not `zscore` is set.
+With `detrend=True`, a process that is exactly linear is refused too, since nothing is left once its trend is removed.
+Remove these processes from the dataset before computing.
+A process containing NaN or Inf is refused in the same way, with the error "Dataset ... contains non-finite values (NaN/inf) in processes: ...".
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### RuntimeError: "pyspi could not start the worker processes"
+{% endhint %}
+
+{% hint style="success" %}
+On macOS and Windows, the worker processes of `calc.compute(n_jobs=...)` start by re-importing your script.
+A script that computes with more than one worker must therefore do so inside an `if __name__ == "__main__":` block:
+
+```python
+import numpy as np
+from pyspi import Calculator
+
+if __name__ == "__main__":
+    dataset = np.random.default_rng(42).standard_normal((5, 500))
+    calc = Calculator(dataset=dataset, config="fast")
+    calc.compute(n_jobs=4)
+```
+
+A program read from standard input (`python -`) cannot start workers this way at all; save it to a file first.
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### "The compiled dtaidistance C library is not available"
+{% endhint %}
+
+{% hint style="success" %}
+This message comes from the `dtaidistance` dependency when part of its compiled library cannot be loaded (on macOS, for example, when the OpenMP runtime it was built against is missing).
+It is harmless: the dynamic time warping SPIs fall back to `dtaidistance`'s Python implementation, which gives the same values more slowly.
 {% endhint %}
 
 ***
