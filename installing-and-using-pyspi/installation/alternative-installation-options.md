@@ -6,13 +6,14 @@ coverY: 0
 
 # Alternative Installation Options
 
-For users encountering issues with installing _pyspi,_ we recommend you first consult the troubleshooting guide. If your issue has not been addressed, we offer three alternative installation options.&#x20;
+For users encountering issues with installing _pyspi,_ we recommend you first consult the troubleshooting guide.
+If your issue has not been addressed, we offer two alternative installation options.&#x20;
 
 ## 1. Local Installation
 
 ***
 
-To install _pyspi_ using a local `pip` install, download or clone the [latest version](https://github.com/olivercliff/pyspi) from GitHub, unpack and install:
+To install _pyspi_ using a local `pip` install, download or clone the [latest version](https://github.com/DynamicsAndNeuralSystems/pyspi) from GitHub, unpack and install:
 
 ```bash
 git clone https://github.com/DynamicsAndNeuralSystems/pyspi
@@ -32,7 +33,9 @@ By using a Docker image, you're not just simplifying the initial setup of _pyspi
 
 1. **Ease of Setup:**
 
-Configuration issues, operating systems compatibility problems, and dependency conflicts are a just a few of the hurdles you may encounter when trying to install any software package locally. A Docker image eliminates these hassles by providing you with a pre-configured, read-to-run container that has everything the software needs. Just download the image, and you're ready to go!
+Configuration issues, operating systems compatibility problems, and dependency conflicts are a just a few of the hurdles you may encounter when trying to install any software package locally.
+A Docker image eliminates these hassles by providing you with a pre-configured, ready-to-run container that has everything the software needs.
+Build the image once, and you're ready to go!
 
 2. **Reproducibility:**&#x20;
 
@@ -45,21 +48,21 @@ To get started with using a _pyspi_ docker image, follow these steps:
 1.  **Download the Docker Desktop Application**
 
     Install Docker Desktop from the [official Docker website](https://www.docker.com/products/docker-desktop/). This application runs Docker on your machine.&#x20;
-2.  **Create a Docker Account**
+2.  **Build the pyspi Docker Image**
 
-    Register for an account on [Docker Hub](https://hub.docker.com) if you haven't already. This account is needed to download ('pull') Docker images.&#x20;
-3.  **Pull and Run the pyspi Docker Image**
-
-    With the Docker Desktop application running in the background, open the terminal or command prompt and run the following command:
+    The [_pyspi_ repository](https://github.com/DynamicsAndNeuralSystems/pyspi) contains a `Dockerfile` that builds an image from the locked dependency versions in `uv.lock`.
+    The image is built for `linux/amd64` with Python 3.12; on an ARM machine such as an Apple silicon Mac, Docker runs it under emulation, which is slower.
+    With the Docker Desktop application running in the background, open a terminal and run:
 
     ```bash
-    $ docker pull jmoo2880/pyspi:latest
+    $ git clone https://github.com/DynamicsAndNeuralSystems/pyspi
+    $ cd pyspi
+    $ docker build -t pyspi .
     ```
-
-    Now, to run the Docker image:
+3.  **Run the pyspi Docker Image**
 
     ```bash
-    $ docker run -it jmoo2880/pyspi:latest
+    $ docker run -it pyspi
     ```
 
 This should start a python session with _pyspi_ installed and ready to import.&#x20;

@@ -6,11 +6,15 @@ coverY: 0
 
 # Creating a reduced SPI set
 
+Besides the [bundled SPI sets](../../../information-about-pyspi/spis/spi-subsets.md), the `Calculator` accepts your own config: a YAML file listing the SPIs to compute, passed by its path as `config`.
+You can create one by filtering a bundled config by keyword, or by writing it by hand.
+
 ## Filtering an SPI Set
 
-If you would like to filter SPIs based on their corresponding keywords, you can do so using the **`filter_spis`** function in _pyspi_. This will return a new config file containing the reduced SPI set that you can provide to the `Calculator` object.&#x20;
+If you would like to filter SPIs based on their corresponding keywords, you can do so using the **`filter_spis`** function in _pyspi_.
+It writes a new config file containing the reduced SPI set, which you can then provide to the `Calculator` object.&#x20;
 
-As an example, let's use the filter to obtain a subset of SPIs with the keywords `linear` and `signed`:
+As an example, let's use the filter to obtain a set of SPIs with the keywords `linear` and `signed`:
 
 ```python
 from pyspi.utils import filter_spis
@@ -19,85 +23,113 @@ from pyspi.utils import filter_spis
 # we will need to provide these keywords in a list
 keywords = ["linear", "signed"]
 
-# we will need to specify the location of the original config.yaml
-filter_spis(keywords=keywords, output_name="linear_signed.yaml")
+# writes linear_signed.yaml in the current directory
+filter_spis(keywords=keywords, output_name="linear_signed")
 ```
 
-_Note_ that here we do not specify a source config.yaml file. By **default**, the `filter_spis` function will use the **original config.yaml** (containing the full set of SPIs) located in the _pyspi_ directory.  If you would like to provide a custom YAML as the source file, you can provide the location of the file to the function with the optional keyword `configfile.`
+An SPI is kept only if it carries every keyword.
+`output_name` is the file name without its `.yaml` suffix; if it is left out, a random name is used.
+The function prints a summary of how many SPIs matched and where the file was written.
+
+_Note_ that here we do not specify a source config.
+By **default**, the `filter_spis` function filters the bundled **`full`** config (containing the full set of SPIs).
+To filter another bundled set, or your own YAML file, pass its name or path with the optional keyword `configfile`.
 
 <details>
 
-<summary>[OPTIONAL] Filtering from a user-specified YAML</summary>
+<summary>[OPTIONAL] Filtering from another config</summary>
 
-Here, we tell the filter function to use a custom yaml file `myconfig.yaml` located in the current working directory:
+Here, we tell the filter function to start from the bundled `fast` set, and then from a custom YAML file `myconfig.yaml` located in the current working directory:
 
 ```python
-filter_spis(keywords=keywords, output_name="linear_signed.yaml", configfile="./myconfig.yaml") 
+filter_spis(keywords=keywords, output_name="fast_linear_signed", configfile="fast")
+filter_spis(keywords=keywords, output_name="my_linear_signed", configfile="./myconfig.yaml")
 ```
 
-You must ensure that the custom config YAML conforms to the structure of a _pyspi_ YAML otherwise the filter function will not work as expected. See [manually specifying a reduced set ](creating-a-reduced-spi-set.md#manually-specifying-a-reduced-set)for more information about the structure _pyspi_ expects.
+A custom config must follow the structure of a _pyspi_ YAML file, otherwise the filter function will not work as expected.
+See [manually specifying a reduced set](creating-a-reduced-spi-set.md#manually-specifying-a-reduced-set) for the structure _pyspi_ expects.
 
 </details>
 
-We should obtain a reduced subset of SPIs with the keywords "linear" and "signed". Let's now compute this reduced set on some data:
+We should obtain a reduced set of SPIs with the keywords "linear" and "signed".
+Let's now compute this reduced set on some data:
 
 ```python
-from pyspi.calculator import Calculator
+from pyspi import Calculator
 import numpy as np
 
-data = np.random.randn(3, 100) # your time series data
-calc = Calculator(configfile="linear_signed.yaml", dataset=data)
+data = np.random.randn(3, 100)  # your time series data
+calc = Calculator(dataset=data, config="linear_signed.yaml")
 
 # print the number of SPIs initialised in the Calculator instance
 print(calc.n_spis)
 ```
 
+With pyspi 3.0.0 this set holds 43 SPIs.
+To see the keywords that each SPI in a Calculator carries, use `calc.get_stat_labels()`; the [glossary](../../../information-about-pyspi/spis/glossary-of-terms.md) describes them.
+
 ***
 
 ## Manually specifying a reduced set
 
-You can use a subset of the SPIs by copying a version of the <mark style="color:red;">**`config.yaml`**</mark> file to a local directory and manually removing those you don’t want the calculator to compute. First, copy the <mark style="color:red;">**`config.yaml`**</mark> file to your workspace:
+You can use a subset of the SPIs by copying one of the bundled config files to a local directory and manually removing those you don't want the calculator to compute.
+The bundled configs live in the `configs` folder of the _pyspi_ package, one YAML file per set (`full.yaml`, `fast.yaml`, `sonnet.yaml`, ...).
+First, copy <mark style="color:red;">**`full.yaml`**</mark> to your workspace:
 
 ```python
-import os, shutil
+import shutil
+from pathlib import Path
 import pyspi
 
-# chose the location where you would like to save the copy 
+# choose the location where you would like to save the copy
 destination = "./myconfig.yaml"
-# get the pyspi directory where config.yaml is located
-source = os.path.dirname(pyspi.__file__) + "/config.yaml"
+# the bundled full config, in the pyspi package directory
+source = Path(pyspi.__file__).parent / "configs" / "full.yaml"
 shutil.copy(source, destination)
 ```
 
-Once you've got a local copy of <mark style="color:red;">**`config.yaml`**</mark> edit the file to remove any SPIs you're not interested in. A minimal configuration file might look like the following if you're only interested in computing a covariance matrix using the _maximum likelihood estimator_:
+Once you've got a local copy, edit the file to remove any SPIs you're not interested in.
+A minimal configuration file might look like the following if you're only interested in computing a covariance matrix using the _maximum likelihood estimator_:
 
 {% code title="myconfig.yaml" %}
 ```yaml
 # Basic statistics
 .statistics.basic:
-    # Covariance
-    covariance:
-       labels:
-          - undirected
-          - linear
-          - signed
-          - multivariate
-          - contemporaneous
-       dependencies:
-       configs:
-        # Maximum likehood estimator
-        - estimator: EmpiricalCovariance
+  # Covariance
+  Covariance:
+    labels:
+      - undirected
+      - linear
+      - signed
+      - multivariate
+      - contemporaneous
+    configs:
+      # Maximum likelihood estimator
+      - estimator: EmpiricalCovariance
 ```
 {% endcode %}
 
-Ensure you retain the `labels` and `dependencies` keys from the original <mark style="color:red;">**config.yaml**</mark> file when creating your custom set.&#x20;
+The file maps each _pyspi_ module (such as `.statistics.basic`) to the SPI classes to take from it, by class name.
+Each class entry may have the keys:
 
-When you instantiate the calculator, instead of using the default <mark style="color:red;">**`config.yaml,`**</mark> you can input your bespoke configuration file:
+* `configs`: a list with one entry per SPI to compute, each giving the parameters of that SPI (and optionally its own `labels`).
+  A class with no `configs` key, or written as a bare `Covariance:` line, is computed once with its default parameters.
+* `labels`: keywords added to those the SPI class already carries, used by `filter_spis` and `calc.get_stat_labels()`.
+* `dependencies`: present in the bundled configs; it may be left empty or omitted.
+
+Any other key is refused with an error, so a misspelt key (such as `config:` for `configs:`) cannot silently compute the SPI with its default parameters.
+
+When you instantiate the calculator, pass the path of your bespoke configuration file as `config`:
 
 ```python
-from pyspi.calculator import Calculator
+from pyspi import Calculator
 
-calc = Caculator(dataset=dataset, configfile='myconfig.yaml')
+calc = Calculator(dataset=dataset, config="myconfig.yaml")
 ```
 
 Then use the calculator as normal (see [Getting Started](../walkthrough-tutorials/getting-started-a-simple-demonstration.md)).&#x20;
+
+{% hint style="info" %}
+A custom config can also include SPIs that are not in any bundled set, such as nearly all of those removed from `full` in pyspi 3.0.
+Config files written for pyspi 2.x may need updating, as some classes and parameters changed; see the changelog's [migration table](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/CHANGELOG.md#migrating-from-2x).
+{% endhint %}

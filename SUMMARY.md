@@ -39,6 +39,7 @@
   * [pyspi.data.Data](information-about-pyspi/api-reference/pyspi.data.data.md)
   * [pyspi.calculator.CalculatorFrame](information-about-pyspi/api-reference/pyspi.calculator.calculatorframe.md)
   * [pyspi.utils.filter\_spis](information-about-pyspi/api-reference/pyspi.utils.filter_spis.md)
+  * [pyspi.load\_table](information-about-pyspi/api-reference/pyspi.load_table.md)
 * [Publications using pyspi](information-about-pyspi/publications-using-pyspi.md)
 * [Related Packages](information-about-pyspi/related-packages.md)
 

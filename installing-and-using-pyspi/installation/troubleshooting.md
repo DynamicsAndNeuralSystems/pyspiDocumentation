@@ -6,204 +6,150 @@ coverY: 0
 
 # Troubleshooting
 
-Welcome to the troubleshooting page for _pyspi_. This section is dedicated to helping you resolve common issues and challenges you might encounter while installing our package. Here, we provide detailed solutions and guidance for a variety of scenarios that new users may face. Our aim is to make your experience with _pyspi_ as smooth and efficient as possible.
-
-Please note that this document is continually updated with new information and solutions. If you encounter a problem that is not covered in this documentation, we encourage you to raise an issue on our [GitHub repository](https://github.com/DynamicsAndNeuralSystems/pyspi). Your feedback is invaluable to us, and we will gladly incorporate new resolutions and updates into this documentation to assist others. We are committed to maintaining a comprehensive and user-friendly troubleshooting guide.
-
-***
-
-## Operating System-Specific Troubleshooting
-
-We have sorted the troubleshooting guide by operating system. Select your operating system to receive relevant troubleshooting advice.
-
-<table data-view="cards"><thead><tr><th></th><th align="center"></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td align="center"><strong>Windows</strong></td><td></td><td><a href="../../.gitbook/assets/windows_os_icon_light.png">windows_os_icon_light.png</a></td><td><a href="troubleshooting.md#windows-related-issues">#windows-related-issues</a></td></tr><tr><td></td><td align="center"><strong>Linux</strong></td><td></td><td><a href="../../.gitbook/assets/linux_os_icon_light.png">linux_os_icon_light.png</a></td><td><a href="troubleshooting.md#linux-related-issues">#linux-related-issues</a></td></tr><tr><td></td><td align="center"><strong>MacOS</strong></td><td></td><td><a href="../../.gitbook/assets/mac_os_icon_light.png">mac_os_icon_light.png</a></td><td><a href="troubleshooting.md#macos-related-issues">#macos-related-issues</a></td></tr></tbody></table>
+This page collects solutions to common problems when installing and first running _pyspi_.
+If you encounter a problem that is not covered here, please raise an issue on our [GitHub repository](https://github.com/DynamicsAndNeuralSystems/pyspi/issues), including your operating system, Python version and the full error message.
 
 ***
 
-## Windows Related Issues
+## Installation
 
 ***
 
 {% hint style="danger" %}
-## Unable to locate Java Paths
+### pip installs pyspi 2.x, or finds no matching version
 {% endhint %}
 
 {% hint style="success" %}
-If you are using _Windows_ and you get an error that _pyspi_ cannot locate your system's Octave and/or Java paths, you can manually set these paths prior to importing _pyspi_:
-
-```python
-import os
-pathToJAVA_HOME = "C:/Program Files/Java/jdk-20" # Change if you use a different Java JDK
-os.environ['JAVA_HOME'] = pathToJAVA_HOME
-```
-{% endhint %}
-
-_Thank you to GitHub user_ [_rmzargar_](https://github.com/rmzargar) _for reporting this issue and providing the solution._
-
-***
-
-{% hint style="danger" %}
-## _python setup.py egg\_info_ did not run successfully
-{% endhint %}
-
-{% hint style="success" %}
-A few users have reported encountering this issue during the installation process (particularly those on Windows OS). This appears to be related to a compatibility conflict between &#x50;_&#x79;thon_ version _3.9.0_ and _sktime_ version _0.8.0_. The current workaround is to re-install pyspi (either in a new conda environment or on your system) using _**python-3.8.0:**_
+_pyspi_ 3 requires Python 3.11 or newer.
+On an older Python, pip either reports that no matching distribution was found or silently installs the last 2.x release, which still needs Java.
+Check your Python version and the installed _pyspi_ version:
 
 ```bash
-$ conda create --name pyspi python=3.8.0
-$ conda activate pyspi
-# navigate to your pyspi directory
-$ pip install .
+python --version
+python -c "from importlib.metadata import version; print(version('pyspi'))"
 ```
+
+If either is too old, create a new environment with Python 3.11 or newer (see [Installation](README.md)) and install _pyspi_ there.
 {% endhint %}
 
 ***
 
 {% hint style="danger" %}
-### Pandas Int64Index error
-
-A few users have noted the following error when instantiating the `Calculator` object:
-
-```python
-ImportError: cannot import name 'Int64Index' from 'pandas'
-```
+### Errors mentioning Java, JPype, the JVM or infodynamics.jar
 {% endhint %}
 
 {% hint style="success" %}
-You can fix this error by manually removing numpy and pandas, and manually reinstalling the below versions with the following code:
-
-```python
-pip uninstall numpy
-pip uninstall pandas
-pip install numpy==1.22
-pip install pandas==1.3.3
-```
-{% endhint %}
-
-_Thank you to GitHub user_ [_rmzargar_](https://github.com/rmzargar) _for reporting this issue and providing the solution._
-
-***
-
-## MacOS Related Issues
-
-***
-
-{% hint style="danger" %}
-### Java JVM DLL not found
-
-```python
-OSError: [Errno 0] JVM DLL not found /Library/Java/JavaVirtualMachines/jdk-19.jdk/Contents/Home/lib/libjli.dylib
-```
-{% endhint %}
-
-{% hint style="success" %}
-This issue is similar to those reported [here](https://stackoverflow.com/questions/71504214/jvm-dll-not-found-but-i-can-clearly-see-the-file) and [here](https://stackoverflow.com/questions/71504214/jvm-dll-not-found-but-i-can-clearly-see-the-file); it can arise from the version of OpenJDK identified as the system default. Some Java versions don't include all of the binary (DLL) files that _pyspi_ looks for. We recommend following this helpful [tutorial](https://blog.bigoodyssey.com/how-to-manage-multiple-java-versions-in-macos-e5421345f6d0) by Chamika Kasun to install AdoptOpenJDK. In a nutshell, here are the steps you should follow:
-
-* Install homebrew if you haven't already
-
-```bash
-$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-* Install jenv as your Java version manager
-
-```bash
-$ brew install jenv
-```
-
-* Add jenv to your shell's configuration file (e.g. _.bashrc_ if you use bash, _.zshrc_ if you use zsh)
-
-```bash
-$ export PATH="$HOME/.jenv/bin:$PATH"
-$ eval "$(jenv init -)"
-```
-
-* Source your shell's configuration file:
-
-```bash
-$ source ~/.bashrc # If you use bash; OR
-$ source ~/.zshrc # If you use zsh
-```
-
-* Confirm proper installation of _jenv_
-
-```bash
-$ jenv doctor
-```
-
-Even if this returns some errors, as long as you see _jenv_ is correctly loaded, you're all set. We recommend using _**AdoptOpenJDK**_ _**version 11**_. Note that AdoptOpenJDK has recently transitioned to Eclipse Adoptium, but in some cases, the Adoptium versions might not resolve specific issues. We suggest downloading an older version of AdoptOpenJDK. Here's how you can proceed:
-
-* Go to the [_AdoptOpenJDK GitHub releases page_](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases).
-* Look for the version of AdoptOpenJDK for your OS. For Apple Silicon (M1/M2), the OpenJDK11U-jdk\_x64\_mac\_hotspot\_11.0.9.1\_1.pkg, while not specifically designed for the Apple ARM architecture, has been found to resolve certain issues.&#x20;
-* Follow the installation instructions for your specific operating system to install the JDK. Make note of the location in which the JDK was installed.&#x20;
-
-Now you will need to add your _AdoptOpenJDK_ path to your _jenv_ environments. First, you can find where your jdk files are installed with the following command:
-
-```bash
-$ /usr/libexec/java_home -V
-```
-
-This will list all your installed java JDK versions. Locate the one for _AdoptOpenJDK_ version 11 and paste the path:
-
-```bash
-$ jenv add <path_to_adopt_open_jdk_11>
-```
-
-Confirm _AdoptOpenJDK_ version 11 was added to _jenv_:
-
-```bash
-$ jenv versions
-```
-
-You can set _AdoptOpenJDK_ version 11 as your global Java version with the following:
-
-```
-$ jenv global <AdoptOpenJDK version>
-$ # example:
-$ jenv global 11.0
-```
+_pyspi_ 3 does not use Java.
+An error about `JAVA_HOME`, `jpype`, a missing JVM DLL or `infodynamics.jar` means that _pyspi_ 2.x is installed in the environment you are running.
+Install _pyspi_ 3 in a fresh environment with Python 3.11 or newer (see [Installation](README.md)).
+The [changelog](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/CHANGELOG.md) lists what changed from 2.x, including the `Calculator` API and SPI names.
 {% endhint %}
 
 ***
 
 {% hint style="danger" %}
-### Pandas Int64Index error
-
-A few users have noted the following error when instantiating the `Calculator` object on MacOS:
-
-```python
-ImportError: cannot import name 'Int64Index' from 'pandas'
-```
+### Building dtaidistance fails on Linux ARM (aarch64)
 {% endhint %}
 
 {% hint style="success" %}
-You can fix this error by manually removing numpy and pandas, and manually reinstalling the below versions with the following code:
-
-```python
-pip uninstall numpy
-pip uninstall pandas
-pip install numpy==1.22
-pip install pandas==1.3.3
-```
+The `dtaidistance` dependency publishes binary wheels for Linux x86\_64, macOS and Windows, but not for Linux on ARM (aarch64), where pip builds it from source.
+Install a C compiler and the Python development headers first (for example `sudo apt install build-essential python3-dev` on Debian or Ubuntu), then rerun `pip install pyspi`.
 {% endhint %}
-
-***
-
-## Linux Related Issues
 
 ***
 
 {% hint style="danger" %}
-## Missing pyEDM (Linux)
+### Windows
 {% endhint %}
 
 {% hint style="success" %}
-Some operating systems/pip versions may be unable to locate pyEDM. In this case, the workaround is to download and install the wheel locally as follows:
+_pyspi_ is tested on Linux and macOS.
+Its dependencies publish Windows wheels, so `pip install pyspi` is expected to work, but Windows is not part of the test suite.
+If you hit a Windows-specific problem, running _pyspi_ under the [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) is the most reliable workaround; please also report it as an issue.
+{% endhint %}
 
-1. Download the wheel file (.whl) from the [_pyEDM_ repository](https://pypi.org/project/pyEDM/#files) for version 1.9.3 (one of the two Linux versions depending on whether you are running i686 or x86\_64 architecture).
-2. Install the `wheel` package if you don't have it already using `pip install wheel.`
-3. Navigate in your terminal to where you've downloaded the wheel file.&#x20;
-4. Install the wheel file directly with the command `pip install [file.whl]`. For example, that might look like `pip install pyEDM-1.9.3.0-cp39-cp39-manylinux2010_x86_64.whl`.&#x20;
+***
+
+## First run
+
+***
+
+{% hint style="danger" %}
+### Some SPIs return NaN
+{% endhint %}
+
+{% hint style="success" %}
+Every value in `calc.table` is a real, finite number or NaN, and `calc.quality` gives each cell a code from `pyspi.Quality` that says which.
+`Quality.GOOD` (0) is a finite value; every other code says why the value is NaN: `ERROR` (1), `NAN` (2, undefined or not appropriate, and every diagonal cell), `INF` (3), `NEG_INF` (4) or `COMPLEX` (5).
+
+A NaN from an SPI has one of two causes:
+
+* **Not appropriate**: the SPI ran as intended, but the data cannot support its estimate (too few observations, tied values, and so on).
+  The reason is in `calc.not_appropriate` (or `calc.pair_not_appropriate` for single pairs), and the SPI is not counted as failed.
+* **Error**: something went wrong.
+  The message is in `calc.errors` (or `calc.pair_errors` for single pairs).
+
+`calc.summary()` counts both (`n_failed` and `n_not_appropriate`) and lists their identifiers.
+For example, the Kozachenko–Leonenko entropy is undefined for tied values, so on quantised data such as the bundled `forex` dataset the five SPIs built on it (`je_kozachenko`, `ce_kozachenko`, `cce_kozachenko_n-5`, `xme_kozachenko_k1` and `si_kozachenko_k-1`) are not appropriate.
+The Kraskov (KSG) SPIs still run on tied data, because they break ties with a tiny, fixed-seed jitter.
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### "Constant process(es) ...: each has no variation"
+{% endhint %}
+
+{% hint style="success" %}
+No pairwise statistic is defined for a process that never changes, so `Data` (and therefore `Calculator`) raises a `ValueError` naming each constant process, whether or not `zscore` is set.
+With `detrend=True`, a process that is exactly linear is refused too, since nothing is left once its trend is removed.
+Remove these processes from the dataset before computing.
+A process containing NaN or Inf is refused in the same way, with the error "Dataset ... contains non-finite values (NaN/inf) in processes: ...".
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### RuntimeError: "pyspi could not start the worker processes"
+{% endhint %}
+
+{% hint style="success" %}
+On macOS and Windows, the worker processes of `calc.compute(n_jobs=...)` start by re-importing your script.
+A script that computes with more than one worker must therefore do so inside an `if __name__ == "__main__":` block:
+
+```python
+import numpy as np
+from pyspi import Calculator
+
+if __name__ == "__main__":
+    dataset = np.random.default_rng(42).standard_normal((5, 500))
+    calc = Calculator(dataset=dataset, config="fast")
+    calc.compute(n_jobs=4)
+```
+
+A program read from standard input (`python -`) cannot start workers this way at all; save it to a file first.
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### "The compiled dtaidistance C library is not available"
+{% endhint %}
+
+{% hint style="success" %}
+This message comes from the `dtaidistance` dependency when part of its compiled library cannot be loaded (on macOS, for example, when the OpenMP runtime it was built against is missing).
+It is harmless: the dynamic time warping SPIs fall back to `dtaidistance`'s Python implementation, which gives the same values more slowly.
+{% endhint %}
+
+***
+
+{% hint style="danger" %}
+### Parallel computation is slow on macOS
+{% endhint %}
+
+{% hint style="success" %}
+With `n_jobs > 1`, _pyspi_ pins each worker's BLAS and OpenMP thread pools to one thread to avoid oversubscription.
+The Accelerate BLAS used on macOS cannot be pinned this way, so on macOS prefer `n_jobs=1` for a single dataset, and parallelise across datasets instead.
 {% endhint %}
 
 ***
