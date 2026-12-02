@@ -38,6 +38,9 @@ Until the update is complete, the [README](https://github.com/DynamicsAndNeuralS
 
 _pyspi (\`pie-spy\`)_ is a comprehensive python library for computing hundreds of statistics of pairwise interactions (SPIs) directly from multivariate time series (MTS) data.
 
+_pyspi_ is described in O.M. Cliff, A.G. Bryant, J.T. Lizier, N. Tsuchiya, B.D. Fulcher, [Unifying pairwise interactions in complex dynamics](https://doi.org/10.1038/s43588-023-00519-x), _Nature Computational Science_ (2023).
+A [free-to-read version](https://rdcu.be/dn3JB) and an [arXiv preprint](https://arxiv.org/abs/2201.11941) are also available.
+
 ## _pyspi_ features
 
 * Easy access to **231 statistics** (in the default `full` set) for quantifying the relationship between a pair of time series.
