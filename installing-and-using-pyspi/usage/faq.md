@@ -116,7 +116,7 @@ pyspi compute --data "datasets/${PBS_ARRAY_INDEX}.npy" --config benchmarked_p90 
 ```
 
 With `--checkpoint-dir`, each SPI is saved as it finishes, so a job killed at its walltime limit resumes where it stopped when it is run again.
-The _pyspi_ [README](https://github.com/DynamicsAndNeuralSystems/pyspi#running-at-scale) has more on running at scale, and our older guide to running _pyspi_ jobs on a PBS-type cluster with the [_pyspi_ distribute](https://github.com/DynamicsAndNeuralSystems/pyspi-distribute) repository is [here](advanced-usage/distributing-calculations-on-a-cluster.md).&#x20;
+[Running at scale](advanced-usage/distributing-calculations-on-a-cluster.md#running-at-scale) has more, and our older guide to running _pyspi_ jobs on a PBS-type cluster with the [_pyspi_ distribute](https://github.com/DynamicsAndNeuralSystems/pyspi-distribute) repository is [here](advanced-usage/distributing-calculations-on-a-cluster.md).&#x20;
 
 ***
 
