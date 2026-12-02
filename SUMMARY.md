@@ -18,6 +18,7 @@
   * [Advanced Usage](installing-and-using-pyspi/usage/advanced-usage/README.md)
     * [Creating a reduced SPI set](installing-and-using-pyspi/usage/advanced-usage/creating-a-reduced-spi-set.md)
     * [Distributing calculations on a cluster](installing-and-using-pyspi/usage/advanced-usage/distributing-calculations-on-a-cluster.md)
+    * [Frequency bands](installing-and-using-pyspi/usage/advanced-usage/frequency-bands.md)
   * [FAQ](installing-and-using-pyspi/usage/faq.md)
 
 ## Information about pyspi

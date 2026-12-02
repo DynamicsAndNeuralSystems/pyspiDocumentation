@@ -7,7 +7,46 @@ coverY: 0
 
 # Distributing calculations on a cluster
 
-## _pyspi_ distribute scripts
+## Running at scale
+
+**Prefer one dataset per process.**
+`Calculator.compute(n_jobs=...)` parallelises _within_ a single dataset, but SPIs sharing a cache are grouped into one task that runs serially in one worker, so the makespan is floored by the longest single task.
+Measured on the benchmark grid at _M_ = 64, _T_ = 1600, that ceiling is **2.3–4.5x regardless of `n_jobs`**, on every config.
+If you have more datasets than cores (the usual case on a cluster), run each dataset in its own single-core process instead.
+That scales close to linearly, isolates failures to one dataset, and schedules far faster as an array job.
+
+Use `n_jobs > 1` when you have fewer datasets than cores, when one dataset must finish under a walltime limit, or when memory forces you to share a single copy of a large dataset across workers.
+
+```bash
+# PBS array job: one dataset per task, one core each
+#PBS -J 0-499
+#PBS -l ncpus=1,mem=8GB
+python -m pyspi compute --data "datasets/${PBS_ARRAY_INDEX}.npy" \
+    --config benchmarked_p90 --checkpoint-dir "results/${PBS_ARRAY_INDEX}/"
+```
+
+`--checkpoint-dir` writes each SPI to `<dir>/<identifier>.npy` as it finishes and resumes from those on a re-run, so a job killed at the walltime limit picks up where it stopped.
+`PYSPI_N_JOBS` sets `n_jobs` from the environment.
+
+When `n_jobs > 1`, workers pin their nested BLAS/OpenMP thread pools to one thread each to avoid oversubscription.
+macOS is an exception: its Accelerate BLAS cannot be pinned this way, so prefer `n_jobs=1` there for a single dataset.
+
+On macOS and Windows, workers start by re-importing your script, so a script that calls `compute(n_jobs=...)` with more than one worker must do so under an `if __name__ == "__main__":` guard.
+Without it, or for a script piped to `python -`, _pyspi_ raises a `RuntimeError` saying so.
+
+```python
+if __name__ == "__main__":
+    calc = Calculator(dataset=X, config="benchmarked_p90")
+    calc.compute(n_jobs=4)
+    calc.save("results.npz")
+```
+
+The [benchmark report](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/bench/results/analysis/report.md) shows how the cost of each set scales with _M_ and _T_.
+
+## _pyspi_ distribute scripts (written for pyspi 2.x)
+
+The _pyspi-distribute_ scripts below were written for pyspi 2.x.
+With pyspi 3, the array job above is an alternative that needs no extra scripts.
 
 All scripts necessary for distributing _pyspi_ jobs across a PBS-type cluster are readily accessible in the [_**pyspi-distribute**_ ](https://github.com/olivercliff/pyspi-distribute)GitHub repository. Each job will contain one calculator object that is associated with one multivariate time-series (MTS).
 

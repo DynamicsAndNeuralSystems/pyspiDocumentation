@@ -25,6 +25,7 @@ dataset = rng.standard_normal((M, T))  # our multivariate time series, one row p
 
 If your data has one column per process instead (a `(T, M)` array, or a pandas DataFrame with one column per process), pass `dim_order="sp"` to the `Calculator`.
 A DataFrame's row or column labels become the process names.
+With more processes than observations and no `dim_order`, _pyspi_ warns, since the array may be the wrong way round; pass `dim_order="ps"` to state that the layout is intended.
 
 **Trial run with a reduced set**:
 
@@ -125,12 +126,19 @@ proc-4   0.057273  0.030118 -0.035675  0.001513       NaN
 In every MPI, the row is the source and the column is the target, so for a directed SPI the entry in row `i` and column `j` measures the influence of process `i` on process `j`.
 The diagonal (each process paired with itself) is NaN.
 
-To use the results as features for classification or regression, `calc.feature_vector()` flattens the table to one value per independent pair: undirected and antisymmetric SPIs keep each pair once, while directed SPIs keep both orientations.
+To use the results as features for classification or regression, `calc.feature_vector()` flattens the table to one value per independent pair.
+Undirected SPIs store each pair twice (the lower triangle mirrors the upper), and antisymmetric SPIs such as `phase`, `pli`, `wpli`, `psi` and `es_asym` store it twice with the sign flipped.
+For these the vector keeps only the pairs `(i, j)` with `i < j`, and a positive antisymmetric value means process `i` leads process `j`.
+Directed SPIs keep both orientations.
+Self-pairs are dropped unless `include_self=True`.
+`pyspi.feature_vector(pyspi.load_table("results.npz"))` does the same for a saved table, using the symmetry traits saved with it.
 
 ### Checking the quality of each value
 
 Every value in `calc.table` is either a real, finite number or NaN.
 `calc.quality` has the same shape as `calc.table` and gives each cell a code from `pyspi.Quality` saying which: `0` (`Quality.GOOD`) is a finite value, and any other code says why the value is NaN.
+The codes, shared with _hctsa_ and _pyhctsa_, are good, error, NaN (undefined or not appropriate, including every self-pair), +/-Inf, and complex.
+`calc.quality` is the record of what happened to each cell, and the records below explain its codes.
 Here the diagonal cells are coded `2` (`Quality.NAN`) and every other cell is good:
 
 ```python
@@ -147,8 +155,10 @@ proc-4        0       0       0       0       2
 ```
 
 A NaN has one of two causes.
-An SPI that is **not appropriate** for the data ran as intended, but the data cannot support its estimate (for example too few observations, or tied values for an estimator that needs distinct ones); its reason is in `calc.not_appropriate`, and it is not counted as failed.
+An SPI that is **not appropriate** for the data ran as intended, but the data cannot support its estimate (for example too few observations, tied values for an estimator that needs distinct ones, or a constant series); its reason is in `calc.not_appropriate`, and it is not counted as failed.
 An SPI that raised an **error** has its message in `calc.errors`.
+For a single pair, the reasons are in `calc.pair_not_appropriate` and `calc.pair_errors`.
+An SPI that returns no finite value without raising anything is recorded in `calc.not_appropriate` too.
 Both are empty here, and `calc.summary()` gives the counts and identifiers of each:
 
 ```python
@@ -158,7 +168,8 @@ summary = calc.summary()
 print(summary["n_failed"], summary["n_not_appropriate"])  # 0 0
 ```
 
-For example, on the bundled `forex` dataset, whose exchange rates contain repeated values, the five SPIs built on the Kozachenko–Leonenko entropy (which is undefined for tied values) are not appropriate:
+For example, the bundled `forex` dataset is quantised: every one of its seven processes contains repeated values (24–212 distinct values across 250 observations).
+On it, the five SPIs built on the Kozachenko–Leonenko entropy (which is undefined for tied values) are not appropriate:
 
 ```python
 from pyspi.data import load_dataset
@@ -171,6 +182,9 @@ print(forex_calc.summary()["not_appropriate"])
 ```
 ['cce_kozachenko_n-5', 'ce_kozachenko', 'je_kozachenko', 'si_kozachenko_k-1', 'xme_kozachenko_k1']
 ```
+
+Their values are NaN, with the code `Quality.NAN` in `calc.quality`.
+The KSG (`kraskov`) SPIs run, because they break ties with a tiny fixed-seed jitter.
 
 ### Saving and loading the results
 
@@ -185,9 +199,10 @@ table = pyspi.load_table("results.npz")
 print(table["cov_EmpiricalCovariance"].equals(calc.table["cov_EmpiricalCovariance"]))  # True
 ```
 
-The `.npz` file also stores the quality codes, the errors and not-appropriate reasons, and a record of the run (config, pre-processing, and the pyspi and dependency versions).
+Results are stored as an `(n_spis, M, M)` array, the data's natural shape, plus the SPI and process names and each SPI's symmetry trait.
+The `.npz` file, the canonical format, also stores the quality codes, the errors and not-appropriate reasons, and a record of the run (config, pre-processing, and the pyspi and dependency versions).
 `pyspi.load_results("results.npz")` returns all of these, with the quality codes in its `quality` field.
-`calc.save("results.csv")` writes the values only, for looking at small results; it cannot be loaded back.
+`calc.save("results.csv")` writes the values only, for looking at small results; it cannot be loaded back, and is impractical for the full SPI set.
 
 **Using the full SPI set**:
 
@@ -224,7 +239,7 @@ if __name__ == "__main__":
 ```
 
 SPIs that share intermediate results run in the same worker, so the speed-up within one dataset is limited.
-If you have many datasets, running each one in its own single-core process usually scales better.
+If you have many datasets, running each one in its own single-core process usually scales better; see [Running at scale](../advanced-usage/distributing-calculations-on-a-cluster.md).
 
 ### From the command line
 
