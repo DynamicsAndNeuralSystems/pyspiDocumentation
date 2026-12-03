@@ -141,7 +141,8 @@ In all cases, ensure that you have the required version of Python installed, as 
 > ### _**Are there examples showcasing a complete pipeline using pyspi?**_
 
 Yes.
-The [tutorial notebook](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/demos/pyspi_tutorial.ipynb) in the _pyspi_ repository walks through the pyspi 3 API, and further examples are available in the [Usage Examples](walkthrough-tutorials/) section.
+The [tutorial notebooks](https://github.com/DynamicsAndNeuralSystems/pyspi/tree/main/tutorials) in the _pyspi_ repository walk through the pyspi 3 API, and two case studies show how to choose SPIs for a classification problem.
+Further examples are in the [Walkthrough Tutorials](walkthrough-tutorials/) section.
 If you want to share a notebook with additional pipelines or specific use cases, please feel free to contact us.&#x20;
 
 ***

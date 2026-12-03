@@ -6,6 +6,10 @@ coverY: 0
 
 # Neuroimaging: fMRI Time Series
 
+{% hint style="info" %}
+For a case study that compares SPIs on fMRI data, finding which ones tell watching a film from resting across 29 people, see the notebook [`case_study_fmri_rest_film.ipynb`](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/tutorials/case_study_fmri_rest_film.ipynb).
+{% endhint %}
+
 In this tutorial, we will be applying _pyspi_ to data derived from the [UCLA Consortium for Neuropsychiatric Phenomics LA5c Study](https://openneuro.org/datasets/ds000030/versions/00016), which is an open-access data source. We will focus on blood-oxygen level-dependent signalling (BOLD) time-series obtained from functional magnetic resonance imaging (fMRI).
 
 The data used in this tutorial is **four sets of four brain** regions recorded from an anonymous participant. All fMRI time-series in this dataset are comprised of **152 time points** each (i.e., T = 152).&#x20;
