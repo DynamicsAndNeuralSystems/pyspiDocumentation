@@ -12,6 +12,9 @@ Each SPI of the source config is instantiated and kept if its labels (after the 
 The reduced config is written as `<output_name>.yaml` in the current working directory, and a summary is printed.
 Pass the file's path to a [`Calculator`](pyspi.calculator.calculator.md) as `config` to compute the reduced set.
 
+The module codes of the pyspi paper (`M01` to `M14`) are not keywords of the bundled configs.
+[Modules of the pyspi paper](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/docs/paper_modules.md) lists the SPIs that the paper assigned to each module and shows how to write a config of one module's SPIs.
+
 ## Example
 
 ```python
