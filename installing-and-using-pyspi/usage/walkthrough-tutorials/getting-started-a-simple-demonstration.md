@@ -85,16 +85,17 @@ SPI Computation Results Summary
 ============================================================
 
 Total number of SPIs attempted: 138
-Number of SPIs successfully computed: 138 (100.00%)
+Number of SPIs computed without error: 138 (100.00%), including 0 not appropriate for this dataset (NaN)
+Number of SPIs that failed: 0 (0.00%)
 Off-diagonal values: 2760 good
 ------------------------------------------------------------
-Total compute time: 1.88s across 138 timed SPI(s)
+Total compute time: 2.81s across 138 timed SPI(s)
 Slowest 5:
-  dcorr                                               0.27s  ( 14.4%)
-  cds                                                 0.24s  ( 12.9%)
-  dcoh_multitaper_mean_fs-1_fmin-0_fmax-0-5           0.21s  ( 11.3%)
-  sgc_nonparametric_mean_fs-1_fmin-1e-05_fmax-0-5     0.10s  (  5.3%)
-  nli_L_m-5_tau-1_k-5                                 0.08s  (  4.4%)
+  dcorr                                               1.96s  ( 69.9%)
+  dcoh_multitaper_mean_fs-1_fmin-0_fmax-0-5           0.11s  (  3.8%)
+  cds                                                 0.09s  (  3.3%)
+  sgc_nonparametric_mean_fs-1_fmin-1e-05_fmax-0-5     0.05s  (  1.9%)
+  psi_wavelet_mean_fs-1_fmin-0_fmax-0-5_mean          0.05s  (  1.7%)
 ------------------------------------------------------------
 ```
 

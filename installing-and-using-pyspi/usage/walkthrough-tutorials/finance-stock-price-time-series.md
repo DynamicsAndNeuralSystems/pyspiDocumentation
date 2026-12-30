@@ -6,6 +6,13 @@ coverY: 0
 
 # Finance: Stock Price Time Series
 
+{% hint style="warning" %}
+The pyspi calls on this page are written for pyspi 3.
+The figures, the accuracies and the ranking of SPIs were computed with an earlier version of pyspi (before 3.0) and have not been recomputed.
+The `fast` set has changed since (217 SPIs in pyspi 2.0.2, 138 in pyspi 3), and some SPIs that are in both give different values, so the SPIs that you obtain and their ranking will differ from those shown.
+The [changelog](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/CHANGELOG.md#spi-set-changes) lists the SPIs that were removed, renamed and added.
+{% endhint %}
+
 ## 1. Preparing the environment and data
 
 First, we need to import some tools for downloading and minimally processing the data. You may need to _install a few non-standard libraries first:_
@@ -137,7 +144,7 @@ def plot_mpi(S,identifier,labels,ax=None):
     plt.colorbar()
 
 # Iterate through the four methods (covariance, dynamic time warping, Granger causality, and convergent cross-mapping), extract and plot their matrices
-spis = ['cov_EmpiricalCovariance','dtw_constraint-itakura','gc_gaussian_k-max-10_tau-max-2','ccm_E-None_max']
+spis = ['cov_EmpiricalCovariance','dtw_constraint-itakura','gc_gaussian_MAX-CORR-AIS_k-max-10_tau-max-2','ccm_E-None_max']
 for identifier in spis:
     # Simply index an SPI in the output table, which will give you an MxM dataframe of pairwise interactions (where M is the number of processes)
     S = calc.table[identifier]
@@ -146,7 +153,7 @@ for identifier in spis:
     plot_mpi(S,identifier,stocks)
 ```
 
-You should obtain four separate plots, each corresponding to one of the four methods. Here we show an example of the 5x5 matrix of pairwise interactions (MPI) for the convergent cross-mapping method (identifier `ccm`):
+You should obtain four separate plots, each corresponding to one of the four methods. Here we show an example of the 5x5 matrix of pairwise interactions (MPI) for the convergent cross-mapping method (identifier `ccm_E-None_max`):
 
 <div align="center"><figure><img src="../../../.gitbook/assets/ccm (1).svg" alt="" width="461"><figcaption></figcaption></figure></div>
 
@@ -189,7 +196,7 @@ Now, compute all pairwise interactions for all datasets (storing the results). F
 <pre class="language-python"><code class="lang-python">from copy import deepcopy
 
 # First, let's create one calculator and copy it for each MTS so that we don't need to re-initialise each time
-<strong>calc = Calculator(subset='fast')
+<strong>calc = Calculator(config='fast')
 </strong>
 results = {}
 for key in database:
@@ -213,9 +220,14 @@ for key in database:
     results[key] = mycalc.table
 </code></pre>
 
-**Note:** This computation will take a few minutes to run. If you would like to proceed using a pre-computed results file, simply download the following .pkl file and save it in the same location as your Jupyter notebook:
+**Note:** With pyspi 3, this computation takes under a minute. If you would like to proceed using a pre-computed results file, simply download the following .pkl file and save it in the same location as your Jupyter notebook:
 
 {% file src="../../../.gitbook/assets/psypi_finance_results.pkl" %}
+
+{% hint style="warning" %}
+This file was saved with an earlier version of pyspi (before 3.0) and the pandas of that time.
+It holds the SPIs of that version's `fast` set and does not load in a pyspi 3 environment, so with pyspi 3 run the computation above instead.
+{% endhint %}
 
 <details>
 

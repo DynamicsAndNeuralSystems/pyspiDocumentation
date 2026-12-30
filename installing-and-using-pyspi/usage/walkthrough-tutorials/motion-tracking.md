@@ -38,6 +38,14 @@ This tutorial was adapted from the Jupyter notebooks available in the original r
 
 {% file src="../../../.gitbook/assets/MDIG2026_pyspi_AGB.pdf" %}
 
+{% hint style="warning" %}
+The pyspi calls on this page are written for pyspi 3.
+The tables of values and the figures were computed with pyspi 2 and have not been recomputed.
+In pyspi 3, `sonnet` still has 14 SPIs, but two of them are different statistics (the mean of the DTW barycenter is now its alignment-adjusted correlation, `bary_dtw_corr`, and the band maximum of the phase lag index is now the band mean, `pli_multitaper_mean_fs-1_fmin-0_fmax-0-5`) and three have longer identifiers.
+The `fast` set has 138 SPIs, without the two graphical-lasso covariance SPIs shown in the Level 3 table.
+The SPIs and values that you obtain will therefore differ in places from those shown.
+{% endhint %}
+
 #### Author: Annie G. Bryant, PhD  <a href="#author-annie-g.-bryant-phd" id="author-annie-g.-bryant-phd"></a>
 
 A hands-on tour of [`pyspi`](https://github.com/DynamicsAndNeuralSystems/pyspi) (Python-based Statistics for Pairwise Interactions), applied to real motion-tracking data from a dyadic interaction task. Starting from a single pair of time series and a single statistic, we build up through five levels of analysis:
@@ -198,7 +206,7 @@ Now let's quantify that association numerically, starting with the simplest poss
 
 ```python
 # Compute covariance between the two time series
-data = Data(np.stack([clue_giver_hip_TS, guesser_hip_TS]), detrend=True, normalise=True)
+data = Data(np.stack([clue_giver_hip_TS, guesser_hip_TS]), detrend=True, zscore=True)
 spi = Covariance()
 cov_matrix = spi.multivariate(data)  # 2x2, diagonal is NaN by design
 val = cov_matrix[0, 1]
@@ -209,9 +217,6 @@ print(f"Pearson correlation between Clue-giver and Guesser hip x-coordinates: {v
 **Output**:
 
 ```
-[1/2] Detrending time series in the dataset...
-[2/2] Normalising (z-scoring) each time series in the dataset...
-
 Pearson correlation between Clue-giver and Guesser hip x-coordinates: -0.29082533267389915
 ```
 
@@ -225,7 +230,7 @@ We compute the full [`Calculator`](../../../information-about-pyspi/api-referenc
 
 ```python
 # Sonnet subset
-calc_level2 = Calculator(dataset=data, subset='sonnet')
+calc_level2 = Calculator(dataset=data, config='sonnet')
 calc_level2.compute()
 
 # Convert statistics results to a readable table
@@ -292,7 +297,7 @@ Level 3 repeats the same hip-sway pair once more, this time with the `fast` SPI 
 
 ```python
 # Fast subset
-calc_level3 = Calculator(dataset=data, subset='fast')
+calc_level3 = Calculator(dataset=data, config='fast')
 calc_level3.compute()
 
 # Convert statistics results to a readable table
@@ -404,8 +409,8 @@ Now let's compute the `sonnet` SPI subset for each of the four body-part pairs, 
 ```python
 # Apply the 'sonnet' SPI subset to each pair of time series
 def apply_pyspi_subset(ts1, ts2):
-    data = Data(np.stack([ts1, ts2]), detrend=True, normalise=True)
-    calc = Calculator(dataset=data, subset='sonnet')
+    data = Data(np.stack([ts1, ts2]), detrend=True, zscore=True)
+    calc = Calculator(dataset=data, config='sonnet')
     calc.compute()
     table = calc.table
     table.columns = table.columns.to_flat_index()
@@ -475,10 +480,10 @@ hip_and_nose_combined_TS = np.stack([clue_giver_hip_TS, guesser_hip_TS,
                                      clue_giver_nose_TS, guesser_nose_TS], axis=0)
 
 # Convert to pyspi Data object, applying linear detrending and z-scoring to each time series
-hip_and_nose_combined_data = Data(hip_and_nose_combined_TS, detrend=True, normalise=True, dim_order='ps')
+hip_and_nose_combined_data = Data(hip_and_nose_combined_TS, detrend=True, zscore=True, dim_order='ps')
 
 # Apply the 'sonnet' SPI subset to the combined data
-calc_hip_and_nose_combined = Calculator(dataset=hip_and_nose_combined_data, subset='sonnet')
+calc_hip_and_nose_combined = Calculator(dataset=hip_and_nose_combined_data, config='sonnet')
 calc_hip_and_nose_combined.compute()
 ```
 
@@ -491,7 +496,7 @@ calc_hip_and_nose_combined.spis.keys()
 **Output:**
 
 ```
-dict_keys(['cov_EmpiricalCovariance', 'dtw_constraint-itakura', 'bary_dtw_mean', 'anm', 'di_gaussian', 'te_kraskov_NN-4_DCE_k-max-10_tau-max-4', 'phi_star_t-1_norm-0', 'cohmag_multitaper_mean_fs-1_fmin-0_fmax-0-5', 'psi_multitaper_mean_fs-1_fmin-0_fmax-0-5', 'pli_multitaper_max_fs-1_fmin-0_fmax-0-5', 'sgc_nonparametric_mean_fs-1_fmin-0_fmax-0-5', 'psi_wavelet_mean_fs-1_fmin-0_fmax-0-5_mean', 'coint_aeg_tstat_trend-ct_autolag-aic_maxlag-10', 'pec'])
+dict_keys(['cov_EmpiricalCovariance', 'dtw_constraint-itakura', 'bary_dtw_corr', 'anm', 'di_gaussian_n-5', 'te_kraskov_NN-4_DCE-AUTO_MAX-CORR-AIS_k-max-10_tau-max-4', 'phi_star_t-1_norm-0', 'cohmag_multitaper_mean_fs-1_fmin-0_fmax-0-5', 'psi_multitaper_mean_fs-1_fmin-0_fmax-0-5', 'pli_multitaper_mean_fs-1_fmin-0_fmax-0-5', 'sgc_nonparametric_mean_fs-1_fmin-1e-05_fmax-0-5', 'psi_wavelet_mean_fs-1_fmin-0_fmax-0-5_mean', 'coint_aeg_tstat_trend-ct_autolag-aic_maxlag-10', 'pec'])
 ```
 
 For a 4-node system it's easier to read each SPI as a 4x4 interaction matrix rather than a bar chart. The helper below plots one matrix per SPI, using a diverging colormap when the statistic can go negative and a sequential one otherwise:
@@ -627,7 +632,7 @@ For each unique region in the parcellation, we pull out its left- and right-hemi
 
 ```python
 # Create a new Calculator object
-base_calc = Calculator(subset='sonnet')
+base_calc = Calculator(config='sonnet')
 
 # Read in brain regions
 brain_region_lookup = pd.read_csv("https://github.com/anniegbryant/MDIG2026_pyspi_tutorial/raw/refs/heads/main/Brain_Region_info.csv", 
@@ -647,7 +652,7 @@ for this_region in base_regions:
     left_region_TS = rsfMRI_TS[left_region_name].values
     right_region_TS = rsfMRI_TS[right_region_name].values
 
-    base_region_data = Data(np.stack([left_region_TS, right_region_TS]), detrend=True, normalise=True, dim_order='ps')
+    base_region_data = Data(np.stack([left_region_TS, right_region_TS]), detrend=True, zscore=True, dim_order='ps')
 
     # Make a copy of the base Calculator object
     calc = deepcopy(base_calc)
@@ -698,21 +703,22 @@ all_homotopic_FC_results.head()
 
 The standard method for examining homotopic connectivity would be the Pearson correlation coefficient (`cov_EmpiricalCovariance` in pyspi, since covariance with -scored time series is the Pearson correlation).
 
-Let's compare the behavior of the Pearson correlation coefficient with that of the power envelop correlation (`pec`; highly correlated) and the mean of the barycenter with dynamic time warping alignment (`bary_dtw_mean`; minimally correlated):
+Let's compare the behavior of the Pearson correlation coefficient with that of the power envelop correlation (`pec`) and the alignment-adjusted correlation of the barycenter with dynamic time warping alignment (`bary_dtw_corr`).
+The two figures below were computed with pyspi 2, in which `sonnet` held the mean of that barycenter in place of `bary_dtw_corr`: `pec` is highly correlated with the Pearson correlation, and the mean of the barycenter, which is close to zero for any pair of z-scored series, is minimally correlated with it.
 
 ```r
 %%R -i all_homotopic_FC_results -w 800 -h 350
 
 all_homotopic_FC_results %>%
-    filter(SPI %in% c('cov_EmpiricalCovariance', 'pec', 'bary_dtw_mean') & hemi_from=='L') %>% 
+    filter(SPI %in% c('cov_EmpiricalCovariance', 'pec', 'bary_dtw_corr') & hemi_from=='L') %>% 
     pivot_wider(names_from = SPI, values_from = value) %>%
-    pivot_longer(cols=c('pec', 'bary_dtw_mean'), names_to = 'SPI_2', values_to = 'value') %>%
+    pivot_longer(cols=c('pec', 'bary_dtw_corr'), names_to = 'SPI_2', values_to = 'value') %>%
     ggplot(data=.,  mapping=aes(x=cov_EmpiricalCovariance, y=value, color=SPI_2)) +
     geom_point(alpha=0.75, stroke=0, size=3) +
     facet_wrap(~SPI_2, scales='free', ncol=2) +
     ylab('SPI value') +
     xlab('Pearson correlation coefficient') +
-    scale_color_manual(values=c('pec'='#83BC7A', 'bary_dtw_mean'='#2D6932')) +
+    scale_color_manual(values=c('pec'='#83BC7A', 'bary_dtw_corr'='#2D6932')) +
     theme(legend.position='none',
           strip.background = element_blank(),
           strip.text = element_text(size=14, face='bold'),
@@ -728,7 +734,7 @@ We can visualize these three SPIs, all of which are undirected, projected onto t
 
 
 df <- all_homotopic_FC_results %>%
-    filter(SPI %in% c('cov_EmpiricalCovariance', 'pec', 'bary_dtw_mean') & hemi_from=='L') %>% 
+    filter(SPI %in% c('cov_EmpiricalCovariance', 'pec', 'bary_dtw_corr') & hemi_from=='L') %>% 
     select(Base_Region, SPI, value) %>%
     left_join(brain_region_lookup %>% filter(Hemisphere=='Left'), by=c("Base_Region"="Base_Region")) %>%
     rename('label' = 'ggseg') %>%

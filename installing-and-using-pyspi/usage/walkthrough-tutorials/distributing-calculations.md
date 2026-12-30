@@ -7,6 +7,11 @@ coverY: 0
 
 # Distributing Calculations
 
+{% hint style="info" %}
+The _pyspi-distribute_ scripts used on this page were written for pyspi 2.x.
+With pyspi 3, a PBS array job that runs `pyspi compute` on one dataset per task needs no extra scripts: see [Running at scale](../advanced-usage/distributing-calculations-on-a-cluster.md#running-at-scale).
+{% endhint %}
+
 Let's begin by importing the necessary libraries for this simple workflow example:
 
 ```python
