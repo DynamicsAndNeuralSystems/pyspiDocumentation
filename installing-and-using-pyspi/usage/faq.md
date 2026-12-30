@@ -12,6 +12,7 @@ When starting out, we recommend that users work with a smaller subset of availab
 
 Alternatively, _pyspi_ bundles several pre-defined [SPI sets](../../information-about-pyspi/spis/spi-subsets.md) that can serve as good starting points.
 The _sonnet_ set includes 14 SPIs selected to represent the modules identified through hierarchical clustering in the [original paper](https://doi.org/10.1038/s43588-023-00519-x) ([free to read](https://rdcu.be/dn3JB), [arXiv preprint](https://arxiv.org/abs/2201.11941)).
+The SPIs that the paper assigned to each module are listed in [Modules of the pyspi paper](https://github.com/DynamicsAndNeuralSystems/pyspi/blob/main/docs/paper_modules.md).
 To retain as many SPIs as possible while minimising computation time, the _fast_ set omits the most computationally expensive SPIs, and the _benchmarked\_p80_ to _benchmarked\_p99_ sets keep about the cheapest 80–99% of the full set.
 Choose a set with the `config` argument of the [_Calculator_](../../information-about-pyspi/api-reference/pyspi.calculator.calculator.md):
 
