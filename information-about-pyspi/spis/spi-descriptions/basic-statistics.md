@@ -180,6 +180,37 @@ The graphical lasso solver of _scikit-learn_ can fail on strongly correlated pro
 
 ***
 
+> ## Sliding-Window Correlation
+>
+> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: undirected, linear, bivariate, time-dependent, strength/profile.</mark>_
+>
+> _<mark style="color:purple;">Base Identifier:</mark>_ `swc`
+>
+> _<mark style="color:red;">Key References:</mark>_ Sakoğlu et al. (2010), _MAGMA_ 23, 351; Hutchison et al. (2013), _NeuroImage_ 80, 360
+
+Sliding-window correlation summarises how strongly two time series are correlated over short stretches of the recording.
+Pearson's correlation, $$r_s$$, is computed in every window of `w` consecutive samples (`w-50` means 50 samples), sliding one sample at a time, and the values are reduced to one number:
+
+* `rms`: the root-mean-square, $$\sqrt{\langle r_s^2 \rangle}$$, which is the typical size of the local correlation, whatever its sign. This is a strength.
+* `sd`: the standard deviation of $$r_s$$ over the windows, which is how much the local correlation varies along the recording. This is a profile: it describes variation over time, not the strength of a relationship.
+
+Both lie in \[0, 1].
+Because each window removes its own means and variances, they respond to relationships that exist only locally and cancel or vanish over the whole recording, such as coupling that comes and goes or changes sign.
+Neither has a baseline of zero: independent series give a positive `rms`, and windowed correlations fluctuate even when the coupling is steady, so a positive `sd` does not by itself show that the coupling changes.
+Compare values with each other or with surrogates instead.
+Series shorter than two windows (100 samples here) are not appropriate and give NaN.
+
+<details>
+
+<summary>Sliding-Window Correlation Estimators</summary>
+
+* `swc_rms_w-50`
+* `swc_sd_w-50`
+
+</details>
+
+***
+
 > ## Spearman's Rank-Correlation Coefficient
 >
 > [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: undirected, nonlinear, signed, bivariate, contemporaneous, strength.</mark>_

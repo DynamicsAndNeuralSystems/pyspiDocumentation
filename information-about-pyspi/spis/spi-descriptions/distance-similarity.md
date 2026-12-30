@@ -284,6 +284,36 @@ Under a constraint, only pairs of samples inside the band may be matched.
 
 ***
 
+> ## Matrix Profile Distance
+>
+> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: undirected, nonlinear, bivariate, time-dependent, strength, inverted.</mark>_
+>
+> _<mark style="color:purple;">Base Identifier:</mark>_ `mpdist`
+>
+> _<mark style="color:red;">Key References:</mark>_ Gharghabi et al. (2018), _IEEE ICDM 2018_, 965; Gharghabi et al. (2020), _Data Min. Knowl. Discov._ 34, 1104
+
+The matrix profile distance (MPdist) is small when two time series share enough similar subsequences, wherever and in whatever order these occur.
+This differs from alignment distances such as DTW and LCSS, which match the two series in time order.
+Every subsequence of `m` samples (`m-50` means 50 samples) in each series is matched to its nearest subsequence anywhere in the other, using the _z_-normalised Euclidean distance.
+The nearest-neighbour distances in both directions are pooled, and the value is the _k_-th smallest, where _k_ is 5% of the summed length of the two series (rounded up).
+
+The value lies in $$[0, 2\sqrt{m}]$$, and lower values mean that the series are more alike.
+It is not a metric, and it does not change when either series is shifted or rescaled by a positive factor.
+Any two smooth series have similar short subsequences, so autocorrelation alone lowers the value.
+Here _k_ counts from 1, as in the original paper, whereas the `mpdist` function of the _stumpy_ package counts from 0 and so by default returns the next larger distance.
+Every subsequence of one series is compared with every subsequence of the other, so the cost grows with the square of the series length.
+Series shorter than 2`m` (100 samples here) are not appropriate and give NaN.
+
+<details>
+
+<summary>Matrix Profile Distance Estimator</summary>
+
+* `mpdist_m-50`
+
+</details>
+
+***
+
 > ## Multiscale Graph Correlation
 >
 > [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: undirected, nonlinear, bivariate, contemporaneous, strength.</mark>_

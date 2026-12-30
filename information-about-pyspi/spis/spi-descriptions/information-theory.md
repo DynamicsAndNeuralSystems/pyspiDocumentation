@@ -130,6 +130,69 @@ The Gaussian estimator is not appropriate for time series of 15 samples or fewer
 
 ***
 
+> ## Feature-Based Mutual Information
+>
+> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: directed, linear, bivariate, time-dependent, strength.</mark>_
+>
+> _<mark style="color:purple;">Base Identifier:</mark>_ `fmi`
+>
+> _<mark style="color:red;">Key Reference:</mark>_ Nguyen, McMullin, Lizier & Fulcher (2025), _Phys. Rev. Research_ 7, 043283
+
+Feature-based mutual information measures how much a statistical property of the recent past of a source time series `x` tells us about the next value of a target time series `y`.
+A window of `w` samples (`w-50` or `w-25`) slides along `x` one sample at a time, and a feature of each window gives a new time series, $$z_x(t)$$.
+The value is the mutual information $$I(z_x(t); y(t+1))$$ in nats, for one of two features: the lag-1 autocorrelation (`acf1`) or the standard deviation (`sd`).
+It can detect a target that follows a property of the source over timescales too long to embed sample by sample, and the feature says which property that is.
+The bundled estimators use the Gaussian estimator, which is linear in the feature but not in the source itself.
+The published method scans a larger set of features (which does not include `acf1`) and tests each against surrogates; here, each SPI is the estimate for one feature, with no significance test.
+
+In the matrix of values, the row is the source and the column is the target.
+The source is the process whose windowed feature is taken, which need not be the cause: if a slowly varying process sets the autocorrelation of another, the value is large with the modulated process as the source.
+The measure does not condition on the target's own past.
+Successive windows overlap and the Gaussian estimator does not correct for this, so for independent processes the value is larger the longer the window and the more autocorrelated the target.
+Series shorter than 2`w` + 1 samples (101 for `w-50` and 51 for `w-25`) are not appropriate and give NaN.
+
+<details>
+
+<summary>Feature-Based Mutual Information Estimators</summary>
+
+* `fmi_acf1_w-50_gaussian`
+* `fmi_sd_w-50_gaussian`
+* `fmi_acf1_w-25_gaussian`
+* `fmi_sd_w-25_gaussian`
+
+</details>
+
+***
+
+> ## Feature-Pair Mutual Information
+>
+> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: undirected, linear, bivariate, time-dependent, strength.</mark>_
+>
+> _<mark style="color:purple;">Base Identifier:</mark>_ `ffmi`
+>
+> _<mark style="color:red;">Key Reference:</mark>_ Nguyen, McMullin, Lizier & Fulcher (2025), _Phys. Rev. Research_ 7, 043283 (the measure that this one extends)
+
+Feature-pair mutual information measures whether the same statistical property of two time series varies together over time, even when their values do not.
+A window of `w` samples (`w-50` means 50 samples) slides along both series one sample at a time, and a feature of each window gives two new time series, $$z_x(t)$$ and $$z_y(t)$$.
+The value is the mutual information $$I(z_x(t); z_y(t))$$ in nats, where the feature is the lag-1 autocorrelation (`acf1`) or the standard deviation (`sd`).
+The bundled estimators use the Gaussian estimator, which is linear in the features but not in the series themselves.
+
+This is not a published measure: it extends the idea of feature-based mutual information (`fmi`) to a feature of both processes.
+Successive windows overlap and the Gaussian estimator does not correct for this.
+A series of _T_ samples holds only about _T_/`w` separate feature values, and unless that number is large, values for independent processes lie above zero and scatter widely.
+Series shorter than 2`w` + 1 samples (101 here) are not appropriate and give NaN.
+
+<details>
+
+<summary>Feature-Pair Mutual Information Estimators</summary>
+
+* `ffmi_acf1_w-50_gaussian`
+* `ffmi_sd_w-50_gaussian`
+
+</details>
+
+***
+
 > ## Granger Causality
 >
 > [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: directed, linear, bivariate, time-dependent, strength.</mark>_
@@ -253,13 +316,13 @@ The kernel estimator is positively biased for short time series, so compare its 
 
 > ## Time-lagged Mutual Information
 >
-> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: directed, linear/nonlinear, bivariate, time-dependent, strength.</mark>_
+> [_<mark style="color:blue;">Keywords</mark>_](../glossary-of-terms.md#keywords)_<mark style="color:blue;">: directed, linear/nonlinear, bivariate, time-dependent, strength/timing.</mark>_
 >
 > _<mark style="color:purple;">Base Identifier:</mark>_ `tlmi`
 >
-> _<mark style="color:red;">Key References</mark>_: [_\[1\]_](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.461)
+> _<mark style="color:red;">Key References</mark>_: [_\[1\]_](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.461); for the scan over lags, Vastano & Swinney (1988), _Phys. Rev. Lett._ 60, 1773
 
-Time-lagged mutual information is a directed measure of the dependence between time series `x` and a time-lagged instance of the series `y`. We include statistics for only lag-one mutual information, giving the following estimators:
+Time-lagged mutual information is a directed measure of the dependence between time series `x` and a time-lagged instance of the series `y`. We include statistics for lag-one mutual information, and two that scan the lags from 1 to 10 samples (modifier `L-10`), giving the following estimators:
 
 <details>
 
@@ -270,12 +333,21 @@ Time-lagged mutual information is a directed measure of the dependence between t
 * `tlmi_kraskov_NN-4_DCE-AUTO`
 * `tlmi_kernel_W-0.25`
 * `tlmi_kernel_W-0.25_DCE-AUTO`
+* `tlmi_peak_L-10_kraskov_NN-4_DCE-AUTO`
+* `tlmi_lag_L-10_kraskov_NN-4`
 
 </details>
 
-The source `x` is on the row and the target `y`, taken one sample later, is on the column.
-The lag is fixed at one sample, so coupling that acts only at a longer lag is seen only through the autocorrelation of the source.
-The measure does not condition on the target's own past.
+The source `x` is on the row and the target `y`, taken later, is on the column.
+For the estimators without `L-10`, the lag is fixed at one sample, so coupling that acts only at a longer lag is seen only through the autocorrelation of the source.
+
+For the scan, the mutual information from `x` to `y` is estimated at each lag $$l = 1, \dots, 10$$, always on the same number of sample pairs, and one of two summaries is returned:
+
+* `peak`: the largest mutual information over the lags, in nats. This is a strength.
+* `lag`: the lag at which the mutual information is largest, in samples (the shortest such lag if there is an exact tie). This is a timing, not a strength, and is always positive because the row is the source.
+
+The peak is the largest of ten estimates, so for independent processes it lies above the estimate at any one lag, and more so for autocorrelated series; the lag is then spread over the whole scan.
+None of these statistics conditions on the target's own past, so a common driver that reaches `x` before `y` also raises the value.
 
 ***
 

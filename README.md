@@ -43,7 +43,7 @@ A [free-to-read version](https://rdcu.be/dn3JB) and an [arXiv preprint](https://
 
 ## _pyspi_ features
 
-* Easy access to **231 statistics** (in the default `full` set) for quantifying the relationship between a pair of time series.
+* Easy access to **244 statistics** (in the default `full` set) for quantifying the relationship between a pair of time series.
 * **Open source**, easy-to-use framework, written in pure Python with no Java or other external software to install.
 * **Comprehensive** across statistics for pairwise interactions, including information theoretic, causal inference, distance similarity, and spectral measures.
 * Compute **hundreds** of SPIs on your multivariate time-series data in just a few **lines of code**, or from the command line.

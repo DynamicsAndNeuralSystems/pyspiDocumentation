@@ -31,7 +31,7 @@ With more processes than observations and no `dim_order`, _pyspi_ warns, since t
 
 As good practice, we always recommend doing a trial run of _pyspi_ with a smaller set of SPIs first (e.g., the [_fabfour_](../../../information-about-pyspi/spis/spi-subsets.md), [_sonnet_](../../../information-about-pyspi/spis/spi-subsets.md), or [_fast_](../../../information-about-pyspi/spis/spi-subsets.md) sets).
 In this way, we can run _pyspi_ on our data quickly, identifying and resolving any potential issues before proceeding with more computationally intensive calculations.
-Once you are satisfied with the analysis pipeline, you can scale up to the full _pyspi_ library of 231 SPIs.
+Once you are satisfied with the analysis pipeline, you can scale up to the full _pyspi_ library of 244 SPIs.
 Let's do a trial run with the `fast` set by instantiating the `Calculator` object as follows:
 
 ```python
@@ -206,7 +206,7 @@ The `.npz` file, the canonical format, also stores the quality codes, the errors
 
 **Using the full SPI set**:
 
-By default, _pyspi_ instantiates a Calculator with the full set of 231 SPIs.
+By default, _pyspi_ instantiates a Calculator with the full set of 244 SPIs.
 To use it, create the Calculator either without specifying a config **or** passing `config="full"`:
 
 ```python

@@ -176,11 +176,18 @@ Unlike HSIC, the IDS is normalized to a range of \[0, 1] with a score of 0 indic
 >
 > _<mark style="color:purple;">Base Identifier:</mark>_ `pec`
 >
-> _<mark style="color:red;">Key References:</mark>_ [_\[1\]_](https://pubmed.ncbi.nlm.nih.gov/22561454/)_,_ [_\[2\]_](https://pubmed.ncbi.nlm.nih.gov/29462724/)
+> _<mark style="color:red;">Key References:</mark>_ [_\[1\]_](https://pubmed.ncbi.nlm.nih.gov/22561454/)_,_ [_\[2\]_](https://pubmed.ncbi.nlm.nih.gov/29462724/); for the band-limited estimators, also Brookes et al. (2011), _PNAS_ 108, 16783
 
 The envelope correlation is the correlation between the two amplitude envelopes of `x` and `y`. Power envelope correlation is computed using MNE-Connectivity, where we use six combinations of parameters, including whether the method was orthogonalised (modifier `orth`), the envelopes were squared and logs were taken prior to correlation (`log`), or the absolute of the correlation coefficient was used (`abs`).
 
-The four estimators without `abs` are signed, with values in \[−1, 1].
+Of these six, the four without `abs` are signed, with values in \[−1, 1].
+
+Two further estimators, one plain and one orthogonalised, use the envelopes of the two series' fluctuations in a frequency band instead of the broadband envelopes.
+The band runs from `fmin` to `fmax`, in the units of the sampling frequency `fs`: with `fs-1`, `fmin-0-25` and `fmax-0-5` it is 0.25 to 0.5 cycles per sample, the upper half of the frequency range.
+Each series is filtered to the band with a zero-phase Butterworth filter before its envelope is taken.
+Both are signed, with values in \[−1, 1].
+An envelope cannot vary faster than the width of its band, so a narrow band leaves few independent samples and a noisier correlation.
+Samples affected by the filter are discarded at each end of the recording, and a series too short for this (fewer than 56 samples for this band) is not appropriate and gives NaN.
 
 <details>
 
@@ -192,6 +199,8 @@ The four estimators without `abs` are signed, with values in \[−1, 1].
 * `pec_orth_log`
 * `pec_orth_abs`
 * `pec_orth_log_abs`
+* `pec_fs-1_fmin-0-25_fmax-0-5`
+* `pec_orth_fs-1_fmin-0-25_fmax-0-5`
 
 </details>
 
