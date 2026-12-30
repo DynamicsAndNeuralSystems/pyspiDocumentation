@@ -130,14 +130,14 @@ Our data is now downloaded and ready to process with _pyspi._ There are two main
 1. Initialise the `Calculator` object; and
 2. Compute the `Calculator` object.
 
-In the first step, you have some flexibility to play around with which SPIs you want to compute from the input time-series data. By default, _pyspi_ will compute all available SPIs. However, this can take a long time depending on how many observations you have. If you want to give pyspi a try with a reduced feature set that runs quickly, you can pass `subset='fast'` as an additional parameter when instantiating the `Calculator:`
+In the first step, you have some flexibility to play around with which SPIs you want to compute from the input time-series data. By default, _pyspi_ will compute all available SPIs. However, this can take a long time depending on how many observations you have. If you want to give pyspi a try with a reduced feature set that runs quickly, you can pass `config='fast'` as an additional parameter when instantiating the `Calculator:`
 
 ```python
 # First, ensure there is no NAN's inthe dataset
 BOLD_fMRI_TS_set1 = np.nan_to_num(BOLD_fMRI_TS_set1)
 
 # Instantiate calculator object
-calc_set1 = Calculator(BOLD_fMRI_TS_set1, subset="fast")
+calc_set1 = Calculator(BOLD_fMRI_TS_set1, config="fast")
 
 # Compute the instantiated calculator object
 calc_set1.compute()
@@ -148,6 +148,11 @@ _**OPTIONAL:**  If you want to use the pre-computed calc\_set1 object, you can s
 {% file src="../../../.gitbook/assets/pyspi_calc_set1.pkl" %}
 Download the pre-computed calculator object for set 1.
 {% endfile %}
+
+{% hint style="warning" %}
+This file holds a `Calculator` object saved with an earlier version of pyspi (before 3.0), which pyspi 3 cannot load.
+With pyspi 3, run the computation above instead (it takes a few seconds).
+{% endhint %}
 
 To load the ._pkl_ file, do the following:
 
@@ -216,7 +221,7 @@ datasets_to_process = {"Set2": BOLD_fMRI_TS_set2,
             "Set4": BOLD_fMRI_TS_set4}
 
 # We can initialise one calculator and copy it for each dataset to save time
-calc = Calculator(subset="fast")
+calc = Calculator(config="fast")
 
 results = {}
 
@@ -243,7 +248,7 @@ for key in datasets_to_process:
     
 ```
 
-This combines the SPI tables from each set into a single dictionary. This step takes about 2 minutes to run, so if you want to skip this part, you can load the pre-computed results dictionary as follows:
+This combines the SPI tables from each set into a single dictionary. This step takes a few seconds with pyspi 3 (about 2 minutes with earlier versions), so if you want to skip this part, you can load the pre-computed results dictionary as follows:
 
 ```python
 with open('three_sets_results.pkl','rb') as f:
