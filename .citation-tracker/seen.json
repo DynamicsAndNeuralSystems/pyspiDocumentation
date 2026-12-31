@@ -910,6 +910,22 @@
    "evidence": "Cliff, O. M., Bryant, A. G., Lizier, J. T., Tsuchiya, N. & Fulcher, B. D. (2023), ‘Unifying pairwise interaction",
    "note": "Reference-list citation only"
   },
+  "doi:10.5167/uzh-436578": {
+   "doi": "10.5167/uzh-436578",
+   "openalex": "W7221606124",
+   "title": "Familial Neural Similarity and the Intergenerational Transmission of Socioemotional Skills",
+   "year": 2026,
+   "authors": [
+    "Scatolin"
+   ],
+   "venue": "Zurich Open Repository and Archive (University of Zurich)",
+   "type": "journal",
+   "pubdate": "2026-01-01",
+   "first_seen": "2026-12-01",
+   "verdict": "D",
+   "evidence": "However, there are several other metrics to quantify associations between time series (Cliff et al., 2023).",
+   "note": "University of Zurich dissertation; cited once in the discussion as a pointer to alternatives to Pearson correlation"
+  },
   "doi:10.64898/2026.02.21.707012": {
    "doi": "10.64898/2026.02.21.707012",
    "openalex": "W7131084249",
@@ -983,6 +999,21 @@
    "first_seen": "2026-09-30",
    "verdict": "U",
    "evidence": "Full text unreachable by script/browser, or reachable but abstract does not show pyspi use"
+  },
+  "openalex:W7135291737": {
+   "openalex": "W7135291737",
+   "title": "Effects of Stress on Physiological Synchrony",
+   "year": 2025,
+   "authors": [
+    "Denk"
+   ],
+   "venue": "KOPS (University of Konstanz)",
+   "type": "journal",
+   "pubdate": "2025-06-25",
+   "first_seen": "2026-12-01",
+   "verdict": "D",
+   "evidence": "However, this is not to say that we have presented an exhaustive list - more methods are available, which we feel are beyond the scope of this paper (for a more complete overview, Cliff et al., 2023 describe 237 statistics for determining pairwise synchrony measures).",
+   "note": "University of Konstanz dissertation on physiological synchrony; cited as a catalogue of pairwise measures, pyspi not run"
   },
   "openalex:W7208794437": {
    "openalex": "W7208794437",
