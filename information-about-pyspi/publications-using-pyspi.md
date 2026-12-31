@@ -27,6 +27,8 @@ The following publications have utilised _pyspi_ for a variety of real-world app
 
 _in addition to:_
 
+* Benchmark directed connectivity estimators for inferring the direction of seizure propagation, using simulated seizures with known ground truth and intracranial EEG.
+  * [📙 <mark style="color:orange;">Shen et al.,</mark> _<mark style="color:orange;">medRxiv</mark>_ <mark style="color:orange;">(2026).</mark>](https://doi.org/10.64898/2026.12.08.26369911)
 * Localize the epileptogenic zone from stereo-EEG connectivity graphs.
   * [📗 <mark style="color:green;">Wendelken et al.,</mark> _<mark style="color:green;">International Joint Conference on Neural Networks (IJCNN)</mark>_ <mark style="color:green;">(2026).</mark>](https://doi.org/10.1109/ijcnn69854.2026.11730094)
 * Audit how EEG preprocessing and the choice of pairwise statistic change conclusions about depression.
