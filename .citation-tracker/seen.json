@@ -72,6 +72,25 @@
    "verdict": "U",
    "evidence": "Full text unreachable by script/browser, or reachable but abstract does not show pyspi use"
   },
+  "doi:10.1016/j.chaos.2026.119620": {
+   "doi": "10.1016/j.chaos.2026.119620",
+   "openalex": "W7244494014",
+   "title": "Directed multi-order weighted adjacency framework: Revealing hyperedge overlap reorganization during human seizures",
+   "year": 2026,
+   "authors": [
+    "Wang",
+    "Feng",
+    "Cai",
+    "Li"
+   ],
+   "venue": "Chaos, Solitons & Fractals",
+   "type": "journal",
+   "pubdate": "2026-12-05",
+   "first_seen": "2027-01-01",
+   "verdict": "U",
+   "evidence": "",
+   "note": "Chaos, Solitons & Fractals; ScienceDirect returned 403 in the browser; closed access, no arXiv copy"
+  },
   "doi:10.1016/j.chbr.2025.100831": {
    "doi": "10.1016/j.chbr.2025.100831",
    "openalex": "W4415278421",
@@ -450,6 +469,23 @@
    "first_seen": "2026-09-30",
    "verdict": "D",
    "evidence": "'Emerging computational toolboxes, such as pySPI, are becoming available to evaluate statistics of pairwise interactions' — future-work mention only"
+  },
+  "doi:10.1103/2yz9-8zc1": {
+   "doi": "10.1103/2yz9-8zc1",
+   "openalex": "W4414602109",
+   "title": "Discovering nonlinear interaction networks from single-cell gene expression",
+   "year": 2026,
+   "authors": [
+    "Krieger",
+    "Gilpin"
+   ],
+   "venue": "PRX Life",
+   "type": "journal",
+   "pubdate": "2026-12-04",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "RiCE thus resides within a growing body of methods that aim to reconstruct dynamical interaction graphs [8, 31–37].",
+   "note": "PRX Life; journals.aps.org shows a bot check, so read from the bioRxiv version of 2026-12-20 with the same title (10.1101/2025.09.28.678927); cited only"
   },
   "doi:10.1103/4nb2-398s": {
    "doi": "10.1103/4nb2-398s",
@@ -910,6 +946,57 @@
    "evidence": "Cliff, O. M., Bryant, A. G., Lizier, J. T., Tsuchiya, N. & Fulcher, B. D. (2023), ‘Unifying pairwise interaction",
    "note": "Reference-list citation only"
   },
+  "doi:10.48550/arxiv.2612.30410": {
+   "doi": "10.48550/arxiv.2612.30410",
+   "openalex": "W7253787382",
+   "title": "Interaction-order decomposition as a unifying framework for multivariate information measures",
+   "year": 2026,
+   "authors": [
+    "Menesse",
+    "Roig",
+    "Neri",
+    "Liardi"
+   ],
+   "venue": "arXiv",
+   "type": "preprint",
+   "pubdate": "2026-12-18",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "Many applications, however, estimate these measures for continuous variables under a Gaussian or Gaussian-copula model, from brain imaging [11, 38] to physiological and financial time series [39].",
+   "note": "arXiv; cited only"
+  },
+  "doi:10.5167/uzh-436578": {
+   "doi": "10.5167/uzh-436578",
+   "openalex": "W7221606124",
+   "title": "Familial Neural Similarity and the Intergenerational Transmission of Socioemotional Skills",
+   "year": 2026,
+   "authors": [
+    "Scatolin"
+   ],
+   "venue": "Zurich Open Repository and Archive (University of Zurich)",
+   "type": "journal",
+   "pubdate": "2026-01-01",
+   "first_seen": "2026-12-01",
+   "verdict": "D",
+   "evidence": "However, there are several other metrics to quantify associations between time series (Cliff et al., 2023).",
+   "note": "University of Zurich dissertation; cited once in the discussion as a pointer to alternatives to Pearson correlation"
+  },
+  "doi:10.5287/ora-qydkbk28r": {
+   "doi": "10.5287/ora-qydkbk28r",
+   "openalex": "W7239403408",
+   "title": "Nonequilibrium stochastic dynamics of brain networks",
+   "year": 2026,
+   "authors": [
+    "Nartallo-Kaluarachchi"
+   ],
+   "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+   "type": "journal",
+   "pubdate": "2026-01-01",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "Whilst there exists a plethora of different correlation measures for capturing pairwise interactions in time-series data [118], extending these to triadic or more general interactions is non-trivial.",
+   "note": "Oxford DPhil thesis (Nartallo-Kaluarachchi); cited only"
+  },
   "doi:10.64898/2026.02.21.707012": {
    "doi": "10.64898/2026.02.21.707012",
    "openalex": "W7131084249",
@@ -927,6 +1014,57 @@
    "note": "",
    "section": "Applications Papers",
    "confidence": 0.95
+  },
+  "doi:10.64898/2026.12.08.26369911": {
+   "doi": "10.64898/2026.12.08.26369911",
+   "openalex": "W7250398278",
+   "title": "Ground truth comparison of connectivity methods reveals contradictory directions of seizure propagation",
+   "year": 2026,
+   "authors": [
+    "Shen",
+    "Kahrom",
+    "McGonigal",
+    "Karimi-Rouzbahani"
+   ],
+   "venue": "medRxiv",
+   "type": "preprint",
+   "pubdate": "2026-12-10",
+   "first_seen": "2027-01-01",
+   "verdict": "A",
+   "evidence": "All methods were implemented using the open-source Python package PySpi and incorporated into the MATLAB analysis pipeline.",
+   "note": "medRxiv preprint; 13 directed connectivity SPIs (IGCI, CDS, RECI, ANM, CCE, DI, LMFIT, spectral GC, PDC, DTF, PSI, DC, GD), all computed with pyspi, benchmarked on simulated seizures and stereo-EEG from 66 patients. A hand-picked subset of directed SPIs, not a named one. Added under Applications Papers."
+  },
+  "doi:10.70675/8d19ea5cz99a9z4d84z8784zcd34df236eff": {
+   "doi": "10.70675/8d19ea5cz99a9z4d84z8784zcd34df236eff",
+   "openalex": "W7163991013",
+   "title": "Learning Representations of Electroencephalogram using Deep Learning",
+   "year": 2026,
+   "authors": [
+    "Aristimunha"
+   ],
+   "venue": "theses.fr (ABES)",
+   "type": "journal",
+   "pubdate": "2026-03-24",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "We refer to [344] for an extensive discussion on FC estimators for brain signals.",
+   "note": "PhD thesis (Aristimunha); cited only"
+  },
+  "doi:10.70675/f1b6b65czcd23z46cbz9d14z6d98823298d0": {
+   "doi": "10.70675/f1b6b65czcd23z46cbz9d14z6d98823298d0",
+   "openalex": "W7238781688",
+   "title": "Beyond Functional Connectivity : Learning Structured Brain Representations From Functional MRI Data",
+   "year": 2026,
+   "authors": [
+    "Bris"
+   ],
+   "venue": "theses.fr (ABES)",
+   "type": "journal",
+   "pubdate": "2026-06-24",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "Non-linear FC measures capture statistical dependencies beyond second-order moments. Cliff et al. (2023) provides a comprehensive review of these methods.",
+   "note": "PhD thesis (Bris); cited as a review of connectivity measures"
   },
   "doi:10.7554/elife.106194.1": {
    "doi": "10.7554/elife.106194.1",
@@ -984,6 +1122,38 @@
    "verdict": "U",
    "evidence": "Full text unreachable by script/browser, or reachable but abstract does not show pyspi use"
   },
+  "openalex:W7135291737": {
+   "openalex": "W7135291737",
+   "title": "Effects of Stress on Physiological Synchrony",
+   "year": 2025,
+   "authors": [
+    "Denk"
+   ],
+   "venue": "KOPS (University of Konstanz)",
+   "type": "journal",
+   "pubdate": "2025-06-25",
+   "first_seen": "2026-12-01",
+   "verdict": "D",
+   "evidence": "However, this is not to say that we have presented an exhaustive list - more methods are available, which we feel are beyond the scope of this paper (for a more complete overview, Cliff et al., 2023 describe 237 statistics for determining pairwise synchrony measures).",
+   "note": "University of Konstanz dissertation on physiological synchrony; cited as a catalogue of pairwise measures, pyspi not run"
+  },
+  "openalex:W7162975475": {
+   "openalex": "W7162975475",
+   "title": "TIMBER: Data-Efficient Self-Supervised Representation Learning for fMRI Time Series",
+   "year": 2026,
+   "authors": [
+    "Bris",
+    "Barbano",
+    "Wassermann"
+   ],
+   "venue": "HAL",
+   "type": "journal",
+   "pubdate": "2026-05-25",
+   "first_seen": "2027-01-01",
+   "verdict": "D",
+   "evidence": "This further emphasizes that TIMBER does not replace functional connectivity, but generalizes it by capturing richer interactions beyond static and pairwise relationships (Cliff et al., 2023; Santoro et al., 2024).",
+   "note": "HAL preprint (TIMBER); cited only"
+  },
   "openalex:W7208794437": {
    "openalex": "W7208794437",
    "title": "Parameter inference from a non-stationary unknown process using statistical feature-based slow feature analysis",
@@ -1000,6 +1170,24 @@
    "verdict": "D",
    "evidence": "[15] O. M. Cliff, A. G. Bryant, J. T. Lizier, N. Tsuchiya, and",
    "note": "Owens, Tamaki & Fulcher (arXiv 2609.01651); reference-list citation only"
+  },
+  "openalex:W7238623955": {
+   "openalex": "W7238623955",
+   "title": "Revealing the order-specific organization of complex systems",
+   "year": 2026,
+   "authors": [
+    "Neri",
+    "Mediano",
+    "Marinazzo",
+    "Luppi"
+   ],
+   "venue": "HAL",
+   "type": "journal",
+   "pubdate": "2026-11-19",
+   "first_seen": "2027-01-01",
+   "verdict": "C",
+   "evidence": "To this end, we analysed all 1,053 multivariate time series in the PySPI collection [59–61], together with ten additional empirical datasets",
+   "note": "HAL preprint (Neri et al.); uses the multivariate time-series dataset collection released with the pyspi paper, not the SPIs"
   },
   "pmid:40025455": {
    "pmid": "40025455",
